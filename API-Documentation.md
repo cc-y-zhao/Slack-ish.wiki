@@ -1,0 +1,25 @@
+API Routes
+
+This web app uses the following API routes to dynamically update the page to create a single-page-app-like feel for the user for specific features.
+
+## Channels
+
+* Logged in users may access their own channels
+> * GET api/channels/:channel_id
+* Logged in users may create their own channels
+> * POST api/channels/:channel_id
+* Logged in users may edit their own channels
+> * PUT api/channels/:channel_id
+* Logged in users may delete their own channels
+> * DELETE api/channels/:channel_id
+
+## Direct Message
+
+* Logged in users may access their own direct messages 
+> * GET api/messages/:message_id
+* Logged in users may create their own direct messages 
+> * POST api/messages/:message_id
+* Logged in users may edit their own direct messages 
+> * PUT api/messages/:message_id
+* Logged in users may delete their own direct messages 
+> * DELETE api/messages/:message_id
