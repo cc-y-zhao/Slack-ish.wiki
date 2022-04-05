@@ -36,7 +36,6 @@ state: {
 ```
 user: {
     id: Number,
-    username: "",
     first_name: "",
     last_name: "",
     email: "",
@@ -61,7 +60,6 @@ users = {
 --> state.search.users[id]
 users[id] = {
     id: Number,
-    username: String,
     first_name: "",
     last_name: "",
     email: "",
