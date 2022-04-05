@@ -6,9 +6,9 @@ state = {
     },
 
     search: {
-        users: [ {}, {}, {}, ... ],
-        messages: [ {}, {}, {}, ... ],
-        channels: [ {}, {}, {}, ... ]
+        users: {},
+        messages: {},
+        channels: {}
     },
 
     channels: {
@@ -47,22 +47,25 @@ user: {
 ```
 --> state.search
 search: {
-    users: [],
-    messages: [],
-    channels: []
+    users: {},
+    messages: {},
+    channels: {}
 }
 
---> state.search.users (to list on nav bar)
-users = [
-    {
-        id: Number,
-        username: String,
-        first_name: "",
-        last_name: "",
-        email: "",
-    },
+--> state.search.users (Object.values to list on nav bar)
+users = {
+    id: {},
     ...
-]
+}
+
+--> state.search.users[id]
+users[id] = {
+    id: Number,
+    username: String,
+    first_name: "",
+    last_name: "",
+    email: "",
+}
 
 --> state.search.messages
 // for future implementation of search for messages
