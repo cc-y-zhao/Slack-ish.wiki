@@ -7,6 +7,7 @@ state = {
 
     search: {
         users: {},
+        users_list: [{}, {}, {}, ...]
         messages: {},
         channels: {}
     },
@@ -47,6 +48,7 @@ user: {
 --> state.search
 search: {
     users: {},
+    users_list: [{}, {}, {}, ...]
     messages: {},
     channels: {}
 }
@@ -63,6 +65,12 @@ users[id] = {
     first_name: "",
     last_name: "",
     email: "",
+}
+
+--> state.search.users_list {
+users_list: [
+    {}, {}, {}, ...
+]
 }
 
 --> state.search.messages
@@ -97,8 +105,8 @@ channels[id] = {
 
 --> state.channels[id].users
 users = {
-    id: {},
-    id: {},
+    {},
+    {},
     ...
 }
 
@@ -111,8 +119,8 @@ users[id] = {
 
 --> state.channels[id].messages
 messages = {
-    id: {},
-    id: {},
+    {},
+    {},
     ...
 }
 
