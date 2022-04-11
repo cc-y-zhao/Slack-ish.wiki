@@ -29,56 +29,22 @@ state = {
 ```
 state: {
     session: {},
+    channels: {},
     search: {},
-    channels: {}
+    modals: {}
 }
 ```
 ## Session
 ```
 user: {
-    id: Number,
-    first_name: "",
-    last_name: "",
+    channels: [{}, {}, {}, ...],
     email: "",
-    password: ""
-}
-```
-## Search
-```
---> state.search
-search: {
-    users: {},
-    users_list: [{}, {}, {}, ...]
-    messages: {},
-    channels: {}
-}
-
---> state.search.users (Object.values to list on nav bar)
-users = {
-    id: {},
-    ...
-}
-
---> state.search.users[id]
-users[id] = {
-    id: Number,
     first_name: "",
+    id: Number,
+    image_url: "",
     last_name: "",
-    email: "",
+    messages: [{}, {}, {}, ...]
 }
-
---> state.search.users_list {
-users_list: [
-    {}, {}, {}, ...
-]
-}
-
---> state.search.messages
-// for future implementation of search for messages
-
---> state.search.channels
-// for future implementation of search for channels
-
 ```
 ## Channels
 ```
@@ -87,51 +53,23 @@ channels: {
     id: {},
     id: {},
     ...,
-    channel_list: [],
-    dm_list: []
 }
 
 --> state.channels[id]
 channels[id] = {
+    description: "",
     id: Number,
-    owner_id: Number,
-    title: String,
     is_dm: Boolean,
-    description: Text,
-    users: {},
-    messages: {},
-    all_messages: [{}, {}, {}, ...]
+    messages: [{}, {}, {}, ...]
+    owner_id: Number,
+    time_created: "",
+    time_updated: "",
+    title: "",
+    users_ids: [],
+    users_in_channel: [{}, {}, {}, ...]
 }
 
---> state.channels[id].users
-users = {
-    {},
-    {},
-    ...
-}
-
---> state.channels[id].users[id]
-users[id] = {
-    username: String,
-    first_name: String,
-    last_name: String,
-}
-
---> state.channels[id].messages
-messages = {
-    {},
-    {},
-    ...
-}
-
---> state.channels[id].messages[id]
-messages[id] = {
-    user_id: Number,
-    channel_id: Number,
-    content: Text
-}
-
---> state.channels[id].all_messages //to map over in react
+--> state.channels[id].messages //to map over in react
 all_messages = [
     {
         user_id: Number,
@@ -141,30 +79,55 @@ all_messages = [
     ...
 ]
 
---> state.channels.channel_list (to list on nav bar)
-channel_list: [
-    { 
+--> state.channels[id].users_in_channel
+messages = [
+    {
+        email: "",
+        first_name: "",
         id: Number,
-        owner_id: Number,
-        title: "",
-        is_dm: False,
-        description: "",
-        messages: {},
-        users: {}
+        image_url: "",
+        last_name: ""
     },
     ...
 ]
 
---> state.channels.dm_list (to list on nav bar)
-dm_list: [
-    { 
+```
+## Search
+```
+--> state.search
+search: {
+    search_input: "",
+    users_results: [{}, {}, {}, ...]
+}
+
+--> state.search.users_reults
+users_results: [
+    {
+        channels: [{}, {}, {}, ...]
+        email: "",
+        first_name: "",
         id: Number,
-        title: "",
-        is_dm: True,
-        messages: {},
-        users: {}
-    },
-    ...
+        image_url: "",
+        last_name: ""
+        messages: [{}, {}, {}, ...]
+    }
 ]
 
+--> state.search.messages
+// for future implementation of search for messages
+
+--> state.search.channels
+// for future implementation of search for channels
+
+```
+## Modals
+```
+--> state.modals
+modals: {
+    currentModal: {}
+    modalMount: {},
+    searchModalMount: {},
+    modalDisplay: Boolean,
+    searchDisplay: Boolean
+}
 ```
